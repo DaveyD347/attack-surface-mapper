@@ -133,7 +133,7 @@ def test_parse_server(value, expected):
 
 def test_system_resolvers(tmp_path, monkeypatch):
     conf = tmp_path / "resolv.conf"
-    conf.write_text("# comment\nnameserver 10.0.0.2\nnameserver fe80::1%eth0\nsearch example.com\n")
+    conf.write_text("# comment\nnameserver 10.0.0.2\nnameserver fe80::1%eth0\nsearch example.com\n", encoding="utf-8")
     monkeypatch.setattr(resolver.sys, "platform", "linux")
     assert system_resolvers(str(conf)) == [("10.0.0.2", 53), ("fe80::1", 53)]
     assert system_resolvers(str(tmp_path / "missing")) == [("1.1.1.1", 53), ("8.8.8.8", 53)]

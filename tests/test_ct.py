@@ -87,20 +87,22 @@ def test_parse_certspotter():
 
 def test_load_file_crtsh(tmp_path):
     path = tmp_path / "ct.json"
-    path.write_text(json.dumps(CRTSH_ROWS[:3]))
+    path.write_text(json.dumps(CRTSH_ROWS[:3]), encoding="utf-8")
     records = ct.load_file(path)
     assert len(records) == 2 and all(r.source == "file:ct.json" for r in records)
 
 
 def test_load_file_certspotter_wrapped(tmp_path):
     path = tmp_path / "cs.json"
-    path.write_text(json.dumps({"issuances": CERTSPOTTER_ROWS}))
+    path.write_text(json.dumps({"issuances": CERTSPOTTER_ROWS}), encoding="utf-8")
     assert ct.load_file(path)[0].names == ("vpn.example.com",)
 
 
 def test_load_file_name_list(tmp_path):
     path = tmp_path / "subs.txt"
-    path.write_text("﻿# from another tool\nwww.example.com\napi.example.com 192.0.2.1\nmail.example.com,MX\n\n")
+    path.write_text(
+        "﻿# from another tool\nwww.example.com\napi.example.com 192.0.2.1\nmail.example.com,MX\n\n", encoding="utf-8"
+    )
     (record,) = ct.load_file(path)
     assert record.names == ("www.example.com", "api.example.com", "mail.example.com")
     assert record.not_after is None
@@ -108,10 +110,10 @@ def test_load_file_name_list(tmp_path):
 
 def test_load_file_empty_and_invalid(tmp_path):
     empty = tmp_path / "empty.txt"
-    empty.write_text("# nothing\n")
+    empty.write_text("# nothing\n", encoding="utf-8")
     assert ct.load_file(empty) == []
     bad = tmp_path / "bad.json"
-    bad.write_text("[{]")
+    bad.write_text("[{]", encoding="utf-8")
     with pytest.raises(ct.SourceError, match="invalid JSON"):
         ct.load_file(bad)
 

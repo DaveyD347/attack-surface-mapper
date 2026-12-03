@@ -42,8 +42,8 @@ def test_json_output_and_files(run, tmp_path):
     )
     assert code == EXIT_OK and out == ""
     assert out_file.read_text(encoding="utf-8").startswith("# Attack surface")
-    assert json.loads(json_file.read_text())["domain"] == "example.com"
-    assert "https://api.example.com/" in urls.read_text().splitlines()
+    assert json.loads(json_file.read_text(encoding="utf-8"))["domain"] == "example.com"
+    assert "https://api.example.com/" in urls.read_text(encoding="utf-8").splitlines()
 
 
 @pytest.mark.parametrize("fmt", ["json", "csv", "markdown"])
@@ -62,7 +62,7 @@ def test_baseline_round_trip(run, tmp_path):
 
 def test_bad_baseline(run, tmp_path):
     bad = tmp_path / "bad.json"
-    bad.write_text("{")
+    bad.write_text("{", encoding="utf-8")
     code, _, err = run("example.com", "--baseline", str(bad))
     assert code == EXIT_ERROR and "can't read baseline" in err
 
@@ -108,7 +108,7 @@ def test_export_command(run, tmp_path):
 
 def test_export_rejects_other_json(run, tmp_path):
     other = tmp_path / "other.json"
-    other.write_text('{"hello": 1}')
+    other.write_text('{"hello": 1}', encoding="utf-8")
     code, _, err = run("export", str(other), demo=False)
     assert code == EXIT_ERROR and "not a surfacemap JSON report" in err
     code, _, err = run("export", str(tmp_path / "missing.json"), demo=False)
