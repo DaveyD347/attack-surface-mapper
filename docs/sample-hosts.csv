@@ -1,0 +1,22 @@
+name,status,addresses,cname_target,service,wildcard_dns,certificates,first_seen,latest_expiry,issuers,max_severity,rules,new
+example.com,live,203.0.113.10 2001:db8::10,,,,7,2025-08-31,2027-01-18,DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1; Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,
+api.example.com,live,203.0.113.20 203.0.113.21,,,,6,2026-03-01,2027-02-10,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,
+assets.example.com,live,198.51.100.32,s3-1-w.amazonaws.com,AWS S3,,3,2026-07-26,2027-02-20,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,low,ASM-003 ASM-012,yes
+beta.example.com,nxdomain,,,,,2,2024-01-04,2024-06-01,Let's Encrypt R10; Let's Encrypt R11,info,ASM-010,
+cdn.example.com,live,198.51.100.34,example-media.azureedge.net,Azure CDN,,2,2025-12-18,2027-02-15,DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1,,,
+dev-api.example.com,nxdomain,,,,,3,2024-08-04,2025-03-01,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,info,ASM-010,
+docs.example.com,live,198.51.100.31,example-docs.github.io,GitHub Pages,,4,2026-04-11,2027-01-05,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,low,ASM-003,
+intranet.example.com,live,192.168.10.5,,,,2,2026-06-14,2026-11-10,Let's Encrypt E5; Let's Encrypt R11,low,ASM-007 ASM-009,
+jenkins.example.com,live,10.20.0.15,,,,3,2026-06-17,2027-01-12,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,low,ASM-007 ASM-009 ASM-012,yes
+lab.example.com,servfail,,,,,2,2025-09-05,2026-02-01,Let's Encrypt E5; Let's Encrypt R10,medium,ASM-004,
+legacy-portal.example.com,live,203.0.113.60,,,,1,2024-10-03,2025-10-02,Sectigo Limited Sectigo RSA Domain Validation Secure Server CA,medium,ASM-005 ASM-008,
+mail.example.com,live,203.0.113.25,,,,4,2026-05-08,2027-02-01,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,
+old-blog.example.com,dangling,,example-blog.azurewebsites.net,Azure App Service,,5,2024-09-19,2025-08-14,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,critical,ASM-001,
+preview.example.com,live,203.0.113.70,,,,0,,,,info,ASM-013,
+pr-1388.preview.example.com,live,203.0.113.70,,,yes,4,2025-07-03,2027-03-01,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,info,ASM-011,
+promo2019.example.com,dangling,,www.example-promo-2019.net,,,1,2019-03-03,2020-03-01,Sectigo Limited Sectigo RSA Domain Validation Secure Server CA,high,ASM-002,
+shop.example.com,live,198.51.100.30,shops.myshopify.com,Shopify,,3,2026-07-05,2027-01-30,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,
+staging.example.com,live,203.0.113.40,,,,4,2025-08-24,2026-05-20,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,medium,ASM-005 ASM-008,
+status.example.com,live,198.51.100.33,example.statuspage.io,Statuspage,,3,2026-06-25,2027-01-20,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,
+vpn.example.com,live,203.0.113.50,,,,4,2026-03-15,2026-12-09,Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,low,ASM-006 ASM-009,
+www.example.com,live,203.0.113.10 2001:db8::10,example.com,,,7,2025-08-31,2027-01-18,DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1; Let's Encrypt E5; Let's Encrypt R10; Let's Encrypt R11,,,

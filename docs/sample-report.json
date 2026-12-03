@@ -1,0 +1,802 @@
+{
+  "tool": "surfacemap",
+  "version": "1.0.0",
+  "schema": 1,
+  "domain": "example.com",
+  "generated_at": "2026-12-01T00:00:00+00:00",
+  "as_of": "2026-12-01T00:00:00+00:00",
+  "summary": {
+    "names": 21,
+    "live": 16,
+    "dangling": 2,
+    "retired": 2,
+    "servfail": 1,
+    "other": 0,
+    "wildcard_zones": 1,
+    "new": 2,
+    "removed": 0,
+    "findings": {
+      "critical": 1,
+      "high": 1,
+      "medium": 3,
+      "low": 12,
+      "info": 4
+    }
+  },
+  "sources": [
+    "file:examples/demo/crtsh-example.com.json"
+  ],
+  "source_errors": {},
+  "certificates": 63,
+  "resolvers": [
+    "127.0.0.1:5353"
+  ],
+  "dns_queries": 50,
+  "wildcard_zones": {
+    "preview.example.com": [
+      "203.0.113.70"
+    ]
+  },
+  "wildcard_certificates": [
+    "*.preview.example.com"
+  ],
+  "related_names": [
+    "example.net",
+    "www.example.net",
+    "example.org"
+  ],
+  "baseline": "baseline.json",
+  "removed_since_baseline": [],
+  "hosts": [
+    {
+      "name": "example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.10",
+        "2001:db8::10"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json",
+        "target"
+      ],
+      "certificates": {
+        "count": 7,
+        "first_seen": "2025-08-31",
+        "latest_expiry": "2027-01-18",
+        "issuers": [
+          "DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "api.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.20",
+        "203.0.113.21"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 6,
+        "first_seen": "2026-03-01",
+        "latest_expiry": "2027-02-10",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "assets.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example-assets.s3.amazonaws.com",
+        "s3-1-w.amazonaws.com"
+      ],
+      "addresses": [
+        "198.51.100.32"
+      ],
+      "error": null,
+      "service": "AWS S3",
+      "wildcard_dns": false,
+      "new": true,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 3,
+        "first_seen": "2026-07-26",
+        "latest_expiry": "2027-02-20",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-003",
+          "severity": "low",
+          "host": "assets.example.com",
+          "title": "CNAME to a takeover-prone service that DNS can't verify",
+          "detail": "CNAME to example-assets.s3.amazonaws.com (AWS S3). S3 answers DNS for any bucket name; a missing bucket shows as NoSuchBucket over HTTP."
+        },
+        {
+          "rule_id": "ASM-012",
+          "severity": "low",
+          "host": "assets.example.com",
+          "title": "New host since the baseline",
+          "detail": "First seen in this scan; status live."
+        }
+      ]
+    },
+    {
+      "name": "beta.example.com",
+      "status": "nxdomain",
+      "rcode": "NXDOMAIN",
+      "cname_chain": [],
+      "addresses": [],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 2,
+        "first_seen": "2024-01-04",
+        "latest_expiry": "2024-06-01",
+        "issuers": [
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-010",
+          "severity": "info",
+          "host": "beta.example.com",
+          "title": "Name on a certificate no longer exists in DNS",
+          "detail": "NXDOMAIN; newest certificate expired 2024-06-01."
+        }
+      ]
+    },
+    {
+      "name": "cdn.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example-media.azureedge.net"
+      ],
+      "addresses": [
+        "198.51.100.34"
+      ],
+      "error": null,
+      "service": "Azure CDN",
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 2,
+        "first_seen": "2025-12-18",
+        "latest_expiry": "2027-02-15",
+        "issuers": [
+          "DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "dev-api.example.com",
+      "status": "nxdomain",
+      "rcode": "NXDOMAIN",
+      "cname_chain": [],
+      "addresses": [],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 3,
+        "first_seen": "2024-08-04",
+        "latest_expiry": "2025-03-01",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-010",
+          "severity": "info",
+          "host": "dev-api.example.com",
+          "title": "Name on a certificate no longer exists in DNS",
+          "detail": "NXDOMAIN; newest certificate expired 2025-03-01."
+        }
+      ]
+    },
+    {
+      "name": "docs.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example-docs.github.io"
+      ],
+      "addresses": [
+        "198.51.100.31"
+      ],
+      "error": null,
+      "service": "GitHub Pages",
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 4,
+        "first_seen": "2026-04-11",
+        "latest_expiry": "2027-01-05",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-003",
+          "severity": "low",
+          "host": "docs.example.com",
+          "title": "CNAME to a takeover-prone service that DNS can't verify",
+          "detail": "CNAME to example-docs.github.io (GitHub Pages). Shows as a GitHub 404 over HTTP."
+        }
+      ]
+    },
+    {
+      "name": "intranet.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "192.168.10.5"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 2,
+        "first_seen": "2026-06-14",
+        "latest_expiry": "2026-11-10",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-007",
+          "severity": "low",
+          "host": "intranet.example.com",
+          "title": "Internal IP address in public DNS",
+          "detail": "Resolves to 192.168.10.5."
+        },
+        {
+          "rule_id": "ASM-009",
+          "severity": "low",
+          "host": "intranet.example.com",
+          "title": "Administrative or internal service is publicly resolvable",
+          "detail": "Name contains 'intranet'."
+        }
+      ]
+    },
+    {
+      "name": "jenkins.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "10.20.0.15"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": true,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 3,
+        "first_seen": "2026-06-17",
+        "latest_expiry": "2027-01-12",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-007",
+          "severity": "low",
+          "host": "jenkins.example.com",
+          "title": "Internal IP address in public DNS",
+          "detail": "Resolves to 10.20.0.15."
+        },
+        {
+          "rule_id": "ASM-009",
+          "severity": "low",
+          "host": "jenkins.example.com",
+          "title": "Administrative or internal service is publicly resolvable",
+          "detail": "Name contains 'jenkins'."
+        },
+        {
+          "rule_id": "ASM-012",
+          "severity": "low",
+          "host": "jenkins.example.com",
+          "title": "New host since the baseline",
+          "detail": "First seen in this scan; status live."
+        }
+      ]
+    },
+    {
+      "name": "lab.example.com",
+      "status": "servfail",
+      "rcode": "SERVFAIL",
+      "cname_chain": [],
+      "addresses": [],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 2,
+        "first_seen": "2025-09-05",
+        "latest_expiry": "2026-02-01",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-004",
+          "severity": "medium",
+          "host": "lab.example.com",
+          "title": "DNS lookups fail (SERVFAIL)",
+          "detail": "The resolver returned SERVFAIL for this name."
+        }
+      ]
+    },
+    {
+      "name": "legacy-portal.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.60"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 1,
+        "first_seen": "2024-10-03",
+        "latest_expiry": "2025-10-02",
+        "issuers": [
+          "Sectigo Limited Sectigo RSA Domain Validation Secure Server CA"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-005",
+          "severity": "medium",
+          "host": "legacy-portal.example.com",
+          "title": "Live host with no current certificate",
+          "detail": "Newest certificate expired 2025-10-02 (424 days ago), but the name still resolves to 203.0.113.60."
+        },
+        {
+          "rule_id": "ASM-008",
+          "severity": "low",
+          "host": "legacy-portal.example.com",
+          "title": "Non-production host is publicly resolvable",
+          "detail": "Name contains 'legacy'."
+        }
+      ]
+    },
+    {
+      "name": "mail.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.25"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 4,
+        "first_seen": "2026-05-08",
+        "latest_expiry": "2027-02-01",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "old-blog.example.com",
+      "status": "dangling",
+      "rcode": "NXDOMAIN",
+      "cname_chain": [
+        "example-blog.azurewebsites.net"
+      ],
+      "addresses": [],
+      "error": null,
+      "service": "Azure App Service",
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 5,
+        "first_seen": "2024-09-19",
+        "latest_expiry": "2025-08-14",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-001",
+          "severity": "critical",
+          "host": "old-blog.example.com",
+          "title": "Dangling CNAME to a service with documented takeovers",
+          "detail": "CNAME to example-blog.azurewebsites.net (Azure App Service), which does not exist. Create an App Service with the same name in any subscription."
+        }
+      ]
+    },
+    {
+      "name": "preview.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.70"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 0,
+        "first_seen": null,
+        "latest_expiry": null,
+        "issuers": [],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-013",
+          "severity": "info",
+          "host": "preview.example.com",
+          "title": "Wildcard certificate in use",
+          "detail": "Certificates for *.preview.example.com are logged in CT."
+        }
+      ]
+    },
+    {
+      "name": "pr-1388.preview.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.70"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": true,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 4,
+        "first_seen": "2025-07-03",
+        "latest_expiry": "2027-03-01",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-011",
+          "severity": "info",
+          "host": "pr-1388.preview.example.com",
+          "title": "Answer comes from a wildcard DNS record",
+          "detail": "Matches the wildcard answer for *.preview.example.com (203.0.113.70)."
+        }
+      ]
+    },
+    {
+      "name": "promo2019.example.com",
+      "status": "dangling",
+      "rcode": "NXDOMAIN",
+      "cname_chain": [
+        "www.example-promo-2019.net"
+      ],
+      "addresses": [],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 1,
+        "first_seen": "2019-03-03",
+        "latest_expiry": "2020-03-01",
+        "issuers": [
+          "Sectigo Limited Sectigo RSA Domain Validation Secure Server CA"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-002",
+          "severity": "high",
+          "host": "promo2019.example.com",
+          "title": "Dangling CNAME",
+          "detail": "CNAME www.example-promo-2019.net does not exist. If example-promo-2019.net is not registered to you, whoever registers it controls this host."
+        }
+      ]
+    },
+    {
+      "name": "shop.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example-store.myshopify.com",
+        "shops.myshopify.com"
+      ],
+      "addresses": [
+        "198.51.100.30"
+      ],
+      "error": null,
+      "service": "Shopify",
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 3,
+        "first_seen": "2026-07-05",
+        "latest_expiry": "2027-01-30",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "staging.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.40"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 4,
+        "first_seen": "2025-08-24",
+        "latest_expiry": "2026-05-20",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-005",
+          "severity": "medium",
+          "host": "staging.example.com",
+          "title": "Live host with no current certificate",
+          "detail": "Newest certificate expired 2026-05-20 (194 days ago), but the name still resolves to 203.0.113.40."
+        },
+        {
+          "rule_id": "ASM-008",
+          "severity": "low",
+          "host": "staging.example.com",
+          "title": "Non-production host is publicly resolvable",
+          "detail": "Name contains 'staging'."
+        }
+      ]
+    },
+    {
+      "name": "status.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example.statuspage.io"
+      ],
+      "addresses": [
+        "198.51.100.33"
+      ],
+      "error": null,
+      "service": "Statuspage",
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 3,
+        "first_seen": "2026-06-25",
+        "latest_expiry": "2027-01-20",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    },
+    {
+      "name": "vpn.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [],
+      "addresses": [
+        "203.0.113.50"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 4,
+        "first_seen": "2026-03-15",
+        "latest_expiry": "2026-12-09",
+        "issuers": [
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": [
+        {
+          "rule_id": "ASM-006",
+          "severity": "low",
+          "host": "vpn.example.com",
+          "title": "Certificate expires soon and no renewal is logged",
+          "detail": "Newest certificate expires 2026-12-09 (8 days left)."
+        },
+        {
+          "rule_id": "ASM-009",
+          "severity": "low",
+          "host": "vpn.example.com",
+          "title": "Administrative or internal service is publicly resolvable",
+          "detail": "Name contains 'vpn'."
+        }
+      ]
+    },
+    {
+      "name": "www.example.com",
+      "status": "live",
+      "rcode": "NOERROR",
+      "cname_chain": [
+        "example.com"
+      ],
+      "addresses": [
+        "203.0.113.10",
+        "2001:db8::10"
+      ],
+      "error": null,
+      "service": null,
+      "wildcard_dns": false,
+      "new": false,
+      "sources": [
+        "file:crtsh-example.com.json"
+      ],
+      "certificates": {
+        "count": 7,
+        "first_seen": "2025-08-31",
+        "latest_expiry": "2027-01-18",
+        "issuers": [
+          "DigiCert Inc DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "Let's Encrypt E5",
+          "Let's Encrypt R10",
+          "Let's Encrypt R11"
+        ],
+        "wildcard_only": false
+      },
+      "findings": []
+    }
+  ]
+}

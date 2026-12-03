@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  demo:
+    name: CLI against the demo resolver
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - name: Samples and docs are up to date
+        run: |
+          python scripts/make_demo_data.py
+          python scripts/gen_rules_doc.py
+          python scripts/gen_samples.py
+          git diff --exit-code
+      - name: Start the demo resolver
+        run: |
+          python examples/demo_dns.py 5353 &
+          sleep 1
+      - name: The dangling CNAME fails a --fail-on critical gate
+        run: |
+          set +e
+          surfacemap example.com --no-ct -i examples/demo/crtsh-example.com.json --resolver 127.0.0.1:5353 \
+            --as-of 2026-12-01 --fail-on critical --json-file report.json --export-urls urls.txt
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Reports and the headergrade export are written
+        run: |
+          python -c "import json; r = json.load(open('report.json')); assert r['summary']['dangling'] == 2, r['summary']"
+          grep -qx 'https://api.example.com/' urls.txt
+          surfacemap export report.json --format names | grep -qx 'mail.example.com'
+          surfacemap example.com --no-ct -i examples/demo/crtsh-example.com.json --resolver 127.0.0.1:5353 \
+            --as-of 2026-12-01 -f markdown -q >> "$GITHUB_STEP_SUMMARY"

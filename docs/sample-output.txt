@@ -1,0 +1,95 @@
+surfacemap 1.0.0  example.com  as of 2026-12-01
+CT: 63 entries from file:examples/demo/crtsh-example.com.json   DNS: 50 queries via 127.0.0.1:5353
+
+  21 names   16 live   2 dangling   2 retired   1 servfail   1 wildcard zone   2 new   0 removed
+
+FINDINGS (21)
+  CRITICAL  ASM-001  old-blog.example.com
+            Dangling CNAME to a service with documented takeovers
+            CNAME to example-blog.azurewebsites.net (Azure App Service), which does not exist. Create an App Service with the same name in any subscription.
+  HIGH      ASM-002  promo2019.example.com
+            Dangling CNAME
+            CNAME www.example-promo-2019.net does not exist. If example-promo-2019.net is not registered to you, whoever registers it controls this host.
+  MEDIUM    ASM-004  lab.example.com
+            DNS lookups fail (SERVFAIL)
+            The resolver returned SERVFAIL for this name.
+  MEDIUM    ASM-005  legacy-portal.example.com
+            Live host with no current certificate
+            Newest certificate expired 2025-10-02 (424 days ago), but the name still resolves to 203.0.113.60.
+  MEDIUM    ASM-005  staging.example.com
+            Live host with no current certificate
+            Newest certificate expired 2026-05-20 (194 days ago), but the name still resolves to 203.0.113.40.
+  LOW       ASM-003  assets.example.com
+            CNAME to a takeover-prone service that DNS can't verify
+            CNAME to example-assets.s3.amazonaws.com (AWS S3). S3 answers DNS for any bucket name; a missing bucket shows as NoSuchBucket over HTTP.
+  LOW       ASM-003  docs.example.com
+            CNAME to a takeover-prone service that DNS can't verify
+            CNAME to example-docs.github.io (GitHub Pages). Shows as a GitHub 404 over HTTP.
+  LOW       ASM-006  vpn.example.com
+            Certificate expires soon and no renewal is logged
+            Newest certificate expires 2026-12-09 (8 days left).
+  LOW       ASM-007  intranet.example.com
+            Internal IP address in public DNS
+            Resolves to 192.168.10.5.
+  LOW       ASM-007  jenkins.example.com
+            Internal IP address in public DNS
+            Resolves to 10.20.0.15.
+  LOW       ASM-008  legacy-portal.example.com
+            Non-production host is publicly resolvable
+            Name contains 'legacy'.
+  LOW       ASM-008  staging.example.com
+            Non-production host is publicly resolvable
+            Name contains 'staging'.
+  LOW       ASM-009  intranet.example.com
+            Administrative or internal service is publicly resolvable
+            Name contains 'intranet'.
+  LOW       ASM-009  jenkins.example.com
+            Administrative or internal service is publicly resolvable
+            Name contains 'jenkins'.
+  LOW       ASM-009  vpn.example.com
+            Administrative or internal service is publicly resolvable
+            Name contains 'vpn'.
+  LOW       ASM-012  assets.example.com
+            New host since the baseline
+            First seen in this scan; status live.
+  LOW       ASM-012  jenkins.example.com
+            New host since the baseline
+            First seen in this scan; status live.
+  INFO      ASM-010  beta.example.com
+            Name on a certificate no longer exists in DNS
+            NXDOMAIN; newest certificate expired 2024-06-01.
+  INFO      ASM-010  dev-api.example.com
+            Name on a certificate no longer exists in DNS
+            NXDOMAIN; newest certificate expired 2025-03-01.
+  INFO      ASM-011  pr-1388.preview.example.com
+            Answer comes from a wildcard DNS record
+            Matches the wildcard answer for *.preview.example.com (203.0.113.70).
+  INFO      ASM-013  preview.example.com
+            Wildcard certificate in use
+            Certificates for *.preview.example.com are logged in CT.
+
+HOSTS
+  NAME                         STATUS            POINTS TO                                     CERT EXPIRY
+  example.com                  live              203.0.113.10, 2001:db8::10                    2027-01-18
+  api.example.com              live              203.0.113.20, 203.0.113.21                    2027-02-10
+● assets.example.com           live new          -> example-assets.s3.amazonaws.com 198.51.1…  2027-02-20
+  beta.example.com             nxdomain                                                        2024-06-01
+  cdn.example.com              live              -> example-media.azureedge.net 198.51.100.34  2027-02-15
+  dev-api.example.com          nxdomain                                                        2025-03-01
+● docs.example.com             live              -> example-docs.github.io 198.51.100.31       2027-01-05
+● intranet.example.com         live              192.168.10.5                                  2026-11-10
+● jenkins.example.com          live new          10.20.0.15                                    2027-01-12
+● lab.example.com              servfail                                                        2026-02-01
+● legacy-portal.example.com    live              203.0.113.60                                  2025-10-02
+  mail.example.com             live              203.0.113.25                                  2027-02-01
+● old-blog.example.com         dangling          -> example-blog.azurewebsites.net             2025-08-14
+  preview.example.com          live              203.0.113.70                                  
+  pr-1388.preview.example.com  live (wildcard)   203.0.113.70                                  2027-03-01
+● promo2019.example.com        dangling          -> www.example-promo-2019.net                 2020-03-01
+  shop.example.com             live              -> example-store.myshopify.com 198.51.100.30  2027-01-30
+● staging.example.com          live              203.0.113.40                                  2026-05-20
+  status.example.com           live              -> example.statuspage.io 198.51.100.33        2027-01-20
+● vpn.example.com              live              203.0.113.50                                  2026-12-09
+  www.example.com              live              -> example.com 203.0.113.10, 2001:db8::10     2027-01-18
+
+Other names on the same certificates (3): example.net, www.example.net, example.org

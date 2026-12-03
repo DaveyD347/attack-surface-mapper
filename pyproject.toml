@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attack-surface-mapper"
+version = "1.0.0"
+description = "Passive subdomain and attack-surface mapping from Certificate Transparency and DNS: find forgotten hosts and dangling records"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["security", "attack-surface", "subdomain-enumeration", "certificate-transparency", "dns", "subdomain-takeover", "recon", "osint", "devsecops"]
+authors = [{ name = "Dave Alexis" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Internet :: Name Service (DNS)",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+surfacemap = "surfacemap.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DaveyD347/attack-surface-mapper"
+Issues = "https://github.com/DaveyD347/attack-surface-mapper/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "examples"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["surfacemap", "conftest", "demo_dns"]

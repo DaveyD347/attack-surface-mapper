@@ -1,0 +1,14 @@
+# 13 live host(s) for example.com from surfacemap, 2026-12-01T00:00:00+00:00
+https://example.com/
+https://api.example.com/
+https://assets.example.com/
+https://cdn.example.com/
+https://docs.example.com/
+https://legacy-portal.example.com/
+https://mail.example.com/
+https://preview.example.com/
+https://shop.example.com/
+https://staging.example.com/
+https://status.example.com/
+https://vpn.example.com/
+https://www.example.com/
